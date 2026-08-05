@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Benerin Aja.Id | Servis HP & PC Cepat, Murah, Terpercaya</title>
+<style>
+  :root{
+    --blue: #4da3ff;
+    --blue-dark: #1f6fd6;
+    --blue-light: #eaf4ff;
+    --ink: #16324f;
+    --ink-soft: #5b7c99;
+    --white: #ffffff;
+    --shadow: 0 10px 28px rgba(31,111,214,0.10);
+    --radius: 16px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    background: var(--white);
+    color: var(--ink);
+    line-height:1.65;
+  }
+  a{text-decoration:none; color:inherit;}
+  .container{max-width:1120px; margin:0 auto; padding:0 24px;}
+
+  /* NAV */
+  nav{
+    position:sticky; top:0; z-index:100;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid #e6f1fc;
+  }
+  nav .container{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:16px 24px;
+    position:relative;
+  }
+  .logo{
+    font-size:1.35rem; font-weight:800; color:var(--blue-dark);
+    letter-spacing:-0.3px;
+  }
+  .logo span{color: var(--ink);}
+  .nav-links{
+    display:flex; gap:26px; font-size:0.95rem; font-weight:600; color:var(--ink-soft);
+    align-items:center;
+  }
+  .nav-links a{transition:color .2s;}
+  .nav-links a:hover{color:var(--blue-dark);}
+  .nav-cta-mobile{ display:none; }
+  @media (min-width: 601px){
+    .nav-links{
+      position:absolute;
+      left:50%;
+      transform:translateX(-50%);
+    }
+  }
+  @media (max-width: 600px){
+    .nav-cta-desktop{ display:none; }
+    .nav-cta-mobile{ display:inline-block; margin-top:6px; }
+  }
+  .nav-cta{
+    background: var(--blue-dark);
+    color:#fff !important;
+    padding:10px 22px;
+    border-radius:30px;
+    font-weight:700;
+  }
+  .nav-toggle{display:none; font-size:1.6rem; background:none; border:none; color:var(--ink); cursor:pointer;}
+
+  /* HERO */
+  .hero{
+    padding:100px 24px 90px;
+    text-align:center;
+    background: linear-gradient(180deg, var(--blue-light) 0%, #ffffff 100%);
+  }
+  .hero-badge{
+    display:inline-block;
+    background:#fff;
+    border:1px solid #cfe6ff;
+    color: var(--blue-dark);
+    font-size:0.85rem;
+    font-weight:700;
+    padding:7px 18px;
+    border-radius:30px;
+    margin-bottom:26px;
+  }
+  .hero h1{
+    font-size: clamp(2.1rem, 5vw, 3.4rem);
+    color: var(--ink);
+    font-weight:800;
+    line-height:1.2;
+    margin-bottom:18px;
+    letter-spacing:-0.5px;
+  }
+  .hero h1 .accent{ color: var(--blue-dark); }
+  .hero p.sub{
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    color: var(--ink-soft);
+    max-width:640px;
+    margin: 0 auto 36px;
+  }
+  .btn{
+    display:inline-block;
+    background: var(--blue-dark);
+    color:#fff;
+    padding:15px 34px;
+    border-radius: 40px;
+    font-size:1rem;
+    font-weight:700;
+    box-shadow: var(--shadow);
+    border:none;
+    cursor:pointer;
+    transition: transform .2s, background .2s;
+  }
+  .btn:hover{ transform: translateY(-2px); background:#164f9e; }
+  .btn-outline{
+    background:#fff;
+    border: 2px solid var(--blue-dark);
+    color: var(--blue-dark);
+  }
+  .btn-outline:hover{ background: var(--blue-light); color:var(--blue-dark); }
+  .hero-buttons{display:flex; gap:16px; justify-content:center; flex-wrap:wrap; margin-bottom:50px;}
+
+  .hero-stats{
+    display:flex; justify-content:center; gap:50px; flex-wrap:wrap;
+  }
+  .stat{ text-align:center; }
+  .stat .num{ font-size:1.6rem; font-weight:800; color:var(--blue-dark); }
+  .stat .label{ font-size:0.85rem; color:var(--ink-soft); }
+
+  section{padding:80px 24px;}
+  .section-title{
+    text-align:center;
+    font-size: clamp(1.7rem, 3vw, 2.3rem);
+    font-weight:800;
+    color: var(--ink);
+    margin-bottom:10px;
+  }
+  .section-sub{
+    text-align:center;
+    color: var(--ink-soft);
+    margin-bottom:50px;
+    max-width:560px;
+    margin-left:auto; margin-right:auto;
+  }
+
+  /* FEATURES */
+  .features-grid{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap:28px;
+  }
+  .feature-card{
+    background: var(--blue-light);
+    border-radius: var(--radius);
+    padding:34px 26px;
+    text-align:center;
+    transition: transform .25s;
+  }
+  .feature-card:hover{ transform: translateY(-6px); }
+  .feature-icon{
+    width:64px; height:64px;
+    background:#fff;
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size:1.8rem;
+    margin: 0 auto 18px;
+    box-shadow: var(--shadow);
+  }
+  .feature-card h3{ color: var(--ink); margin-bottom:10px; font-size:1.15rem; }
+  .feature-card p{ color: var(--ink-soft); font-size:0.95rem; }
+
+  /* TESTIMONI */
+  .testi-section{ background: var(--blue-light); }
+  .testi-grid{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap:26px;
+  }
+  .testi-card{
+    background:#fff;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding:28px 24px;
+  }
+  .testi-stars{ color:#ffb020; font-size:1.05rem; margin-bottom:12px; }
+  .testi-quote{ color: var(--ink); margin-bottom:16px; font-size:0.97rem; }
+  .testi-author{ display:flex; align-items:center; gap:12px; }
+  .testi-avatar{
+    width:40px; height:40px; border-radius:50%;
+    background: var(--blue-dark);
+    color:#fff; display:flex; align-items:center; justify-content:center;
+    font-weight:700; font-size:0.95rem;
+  }
+  .testi-name{ font-weight:700; font-size:0.9rem; color: var(--ink); }
+  .testi-role{ font-size:0.8rem; color: var(--ink-soft); }
+
+  /* HARGA */
+  .price-grid{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap:26px;
+  }
+  .price-card{
+    border: 1px solid #dfeeff;
+    border-radius: var(--radius);
+    padding:32px 26px;
+    text-align:center;
+    position:relative;
+    transition: transform .25s, box-shadow .25s;
+  }
+  .price-card:hover{ transform: translateY(-6px); box-shadow: var(--shadow); }
+  .price-card.featured{
+    border-color: var(--blue-dark);
+    box-shadow: var(--shadow);
+  }
+  .price-badge{
+    position:absolute; top:-14px; left:50%; transform:translateX(-50%);
+    background: var(--blue-dark);
+    color:#fff;
+    font-size:0.75rem;
+    font-weight:700;
+    padding:6px 16px;
+    border-radius:20px;
+  }
+  .price-card h3{ font-size:1.15rem; margin-bottom:6px; color: var(--ink); }
+  .price-card .price-desc{ color:var(--ink-soft); font-size:0.88rem; margin-bottom:18px; min-height:40px;}
+  .price-amount{ font-size:1.8rem; font-weight:800; color: var(--blue-dark); margin-bottom:20px; }
+  .price-amount span{ font-size:0.95rem; font-weight:500; color: var(--ink-soft); }
+  .price-list{ list-style:none; text-align:left; margin-bottom:24px; }
+  .price-list li{
+    padding:8px 0;
+    border-bottom:1px dashed #e6f1fc;
+    font-size:0.9rem;
+    color: var(--ink);
+    display:flex; gap:8px; align-items:flex-start;
+  }
+  .price-list li:last-child{ border-bottom:none; }
+  .price-list li::before{ content:"✓"; color: var(--blue-dark); font-weight:700; }
+
+  /* FAQ */
+  .faq-section{ background: var(--blue-light); }
+  .faq-list{ max-width:760px; margin:0 auto; }
+  .faq-item{
+    background:#fff;
+    border-radius: 12px;
+    margin-bottom:14px;
+    box-shadow: 0 2px 10px rgba(31,111,214,0.06);
+    overflow:hidden;
+  }
+  .faq-question{
+    width:100%;
+    text-align:left;
+    background:none;
+    border:none;
+    padding:20px 24px;
+    font-size:1rem;
+    font-weight:700;
+    color: var(--ink);
+    cursor:pointer;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-family:inherit;
+  }
+  .faq-question .icon{
+    color: var(--blue-dark);
+    font-size:1.3rem;
+    transition: transform .25s;
+    flex-shrink:0;
+    margin-left:14px;
+  }
+  .faq-item.open .faq-question .icon{ transform: rotate(45deg); }
+  .faq-answer{
+    max-height:0;
+    overflow:hidden;
+    transition: max-height .3s ease, padding .3s ease;
+    padding:0 24px;
+    color: var(--ink-soft);
+    font-size:0.93rem;
+  }
+  .faq-item.open .faq-answer{
+    max-height:200px;
+    padding:0 24px 20px;
+  }
+
+  /* CTA STRIP */
+  .cta-strip{
+    background: var(--blue-dark);
+    text-align:center;
+    padding:60px 24px;
+  }
+  .cta-strip h2{ color:#fff; font-size:1.8rem; margin-bottom:12px; }
+  .cta-strip p{ color:#dcebff; margin-bottom:28px; }
+  .cta-strip .btn{ background:#fff; color: var(--blue-dark); }
+  .cta-strip .btn:hover{ background: var(--blue-light); }
+
+  footer{
+    background: var(--ink);
+    color: #cfe0ef;
+    padding:50px 24px 26px;
+  }
+  .footer-grid{
+    display:grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap:36px;
+    max-width:1120px;
+    margin:0 auto 30px;
+  }
+  .footer-logo{ color:#fff; font-size:1.3rem; font-weight:800; margin-bottom:12px; }
+  .footer-grid p{ font-size:0.9rem; color:#9db6cd; margin-bottom:10px;}
+  .footer-col h4{ color:#fff; font-size:0.95rem; margin-bottom:14px; }
+  .footer-col a{ display:block; font-size:0.88rem; color:#9db6cd; margin-bottom:10px; transition:color .2s; }
+  .footer-col a:hover{ color:#fff; }
+  .footer-bottom{
+    border-top: 1px solid #24425e;
+    padding-top:20px;
+    text-align:center;
+    font-size:0.8rem;
+    color:#7b95ac;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 850px){
+    .features-grid, .testi-grid, .price-grid{ grid-template-columns: 1fr 1fr; }
+    .footer-grid{ grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 600px){
+    .nav-links{
+      position:absolute; top:100%; left:0; right:0;
+      background:#fff;
+      flex-direction:column;
+      padding: 14px 24px 24px;
+      display:none;
+      gap:16px;
+      border-bottom:1px solid #e6f1fc;
+    }
+    .nav-links.open{ display:flex; }
+    .nav-toggle{ display:block; }
+    .features-grid, .testi-grid, .price-grid{ grid-template-columns: 1fr; }
+    .footer-grid{ grid-template-columns: 1fr; text-align:center; }
+    .hero-stats{ gap:30px; }
+    section{ padding:60px 18px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <div class="logo">Benerin<span>Aja</span>.Id</div>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">☰</button>
+    <div class="nav-links" id="navLinks">
+      <a href="#fitur">Layanan</a>
+      <a href="#harga">Harga</a>
+      <a href="#testimoni">Testimoni</a>
+      <a href="#faq">FAQ</a>
+      <a href="#kontak" class="nav-cta nav-cta-mobile">Booking Servis</a>
+    </div>
+    <a href="#kontak" class="nav-cta nav-cta-desktop">Booking Servis</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-badge">📍 Servis HP & PC untuk Anak Kos & Mahasiswa</div>
+  <h1>HP Lemot, Laptop Ngadat?<br><span class="accent">Benerin Aja.</span></h1>
+  <p class="sub">Servis cepat, harga bersahabat, dan garansi jelas — biar kamu bisa balik fokus kuliah dan ngerjain tugas tanpa drama teknis.</p>
+  <div class="hero-buttons">
+    <a href="#kontak" class="btn">Booking Servis Sekarang</a>
+    <a href="#harga" class="btn btn-outline">Lihat Daftar Harga</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="num">2.500+</div><div class="label">Perangkat Diperbaiki</div></div>
+    <div class="stat"><div class="num">±60 Menit</div><div class="label">Rata-rata Pengerjaan</div></div>
+    <div class="stat"><div class="num">4.9/5</div><div class="label">Rating Pelanggan</div></div>
+  </div>
+</section>
+
+<section class="features" id="fitur">
+  <h2 class="section-title">Kenapa Pilih Kami?</h2>
+  <p class="section-sub">Dirancang khusus buat kebutuhan mahasiswa yang sibuk dan bujet terbatas</p>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">⚡</div>
+      <h3>Cepat & Same Day Service</h3>
+      <p>Kebanyakan kerusakan ringan HP dan PC bisa selesai dalam hitungan jam, bahkan bisa ditunggu di tempat.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">💸</div>
+      <h3>Harga Mahasiswa Friendly</h3>
+      <p>Tarif transparan tanpa biaya tersembunyi, plus diskon khusus buat kamu yang tunjukin KTM.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🛡️</div>
+      <h3>Garansi Servis Resmi</h3>
+      <p>Semua perbaikan dilengkapi garansi hingga 30 hari, jadi kamu nggak perlu was-was setelah servis.</p>
+    </div>
+  </div>
+</section>
+
+<section class="testi-section" id="testimoni">
+  <h2 class="section-title">Kata Mereka yang Sudah Coba</h2>
+  <p class="section-sub">Ratusan mahasiswa sudah percaya Benerin Aja.Id buat urusan HP dan laptop mereka</p>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-quote">"Layar HP retak parah, eh cuma 45 menit udah kelar dan mulus banget kayak baru. Recommended banget buat anak kos!"</p>
+      <div class="testi-author">
+        <div class="testi-avatar">RA</div>
+        <div>
+          <div class="testi-name">Rani A.</div>
+          <div class="testi-role">Mahasiswa Teknik, UI</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-quote">"Laptop buat ngerjain skripsi tiba-tiba nge-blank pas H-2 deadline. Untung ada Benerin Aja, teknisinya sigap dan harganya masuk akal."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">FD</div>
+        <div>
+          <div class="testi-name">Fadli D.</div>
+          <div class="testi-role">Mahasiswa Ekonomi, Unpad</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-quote">"Baterai HP boros banget udah setahun, ganti di sini langsung awet lagi seharian full. Prosesnya juga jujur, dikasih tau kondisi komponennya."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">SP</div>
+        <div>
+          <div class="testi-name">Sinta P.</div>
+          <div class="testi-role">Mahasiswa DKV, ITB</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pricing" id="harga">
+  <h2 class="section-title">Daftar Harga Servis</h2>
+  <p class="section-sub">Estimasi biaya untuk kerusakan yang paling sering dialami mahasiswa</p>
+  <div class="price-grid">
+    <div class="price-card">
+      <h3>Servis HP Ringan</h3>
+      <p class="price-desc">Untuk masalah software, baterai boros, dan pengecekan umum.</p>
+      <div class="price-amount">Rp50rb <span>/ mulai dari</span></div>
+      <ul class="price-list">
+        <li>Instal ulang & optimasi sistem</li>
+        <li>Cek & ganti baterai</li>
+        <li>Bersih virus & malware</li>
+        <li>Estimasi 30–60 menit</li>
+      </ul>
+    </div>
+    <div class="price-card featured">
+      <div class="price-badge">Paling Laris</div>
+      <h3>Servis HP & PC Menengah</h3>
+      <p class="price-desc">Ganti komponen umum seperti layar, konektor charger, dan keyboard.</p>
+      <div class="price-amount">Rp150rb <span>/ mulai dari</span></div>
+      <ul class="price-list">
+        <li>Ganti LCD/touchscreen HP</li>
+        <li>Perbaikan port charger</li>
+        <li>Ganti keyboard/trackpad laptop</li>
+        <li>Garansi 30 hari</li>
+      </ul>
+    </div>
+    <div class="price-card">
+      <h3>Servis Berat & Maintenance</h3>
+      <p class="price-desc">Kerusakan hardware kompleks dan perawatan berkala PC/laptop.</p>
+      <div class="price-amount">Rp300rb <span>/ mulai dari</span></div>
+      <ul class="price-list">
+        <li>Perbaikan motherboard</li>
+        <li>Upgrade SSD/RAM</li>
+        <li>Maintenance & cleaning rutin</li>
+        <li>Konsultasi & pengecekan gratis</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="faq-section" id="faq">
+  <h2 class="section-title">Pertanyaan yang Sering Ditanyakan</h2>
+  <p class="section-sub">Masih ragu? Cek dulu jawaban dari pertanyaan paling umum di bawah ini</p>
+  <div class="faq-list">
+    <div class="faq-item">
+      <button class="faq-question">Berapa lama proses servisnya?
+        <span class="icon">+</span>
+      </button>
+      <div class="faq-answer">Untuk kerusakan ringan seperti software atau baterai, biasanya selesai dalam 30–60 menit dan bisa ditunggu di tempat. Untuk kerusakan berat seperti motherboard, estimasi 1–3 hari kerja.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question">Apakah ada garansi setelah servis?
+        <span class="icon">+</span>
+      </button>
+      <div class="faq-answer">Ya, semua layanan servis kami sudah termasuk garansi hingga 30 hari untuk komponen yang sama, selama pemakaian normal dan tidak ada kerusakan baru akibat kelalaian pengguna.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question">Apakah ada diskon khusus untuk mahasiswa?
+        <span class="icon">+</span>
+      </button>
+      <div class="faq-answer">Tentu! Tunjukkan KTM (Kartu Tanda Mahasiswa) yang masih aktif saat servis untuk mendapatkan diskon tambahan hingga 10% dari total biaya perbaikan.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question">Bisa antar-jemput perangkat?
+        <span class="icon">+</span>
+      </button>
+      <div class="faq-answer">Bisa. Kami menyediakan layanan antar-jemput gratis untuk area kampus dan kos-kosan di sekitar lokasi servis kami. Cukup hubungi kami lewat WhatsApp untuk atur jadwal penjemputan.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question">Bagaimana cara booking servis?
+        <span class="icon">+</span>
+      </button>
+      <div class="faq-answer">Klik tombol "Booking Servis Sekarang", isi form dengan keluhan perangkatmu, lalu tim kami akan menghubungi kamu untuk konfirmasi jadwal dan estimasi biaya sebelum pengerjaan dimulai.</div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-strip" id="kontak">
+  <h2>Yuk, Benerin Sekarang Juga!</h2>
+  <p>Chat kami di WhatsApp dan dapatkan estimasi biaya gratis dalam hitungan menit.</p>
+  <a href="https://wa.me/6281234567890" class="btn" target="_blank" rel="noopener">💬 Chat via WhatsApp</a>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">Benerin Aja.Id</div>
+      <p>Jasa servis dan maintenance HP & PC terpercaya, dirancang khusus untuk kebutuhan mahasiswa dengan harga bersahabat.</p>
+      <p>📍 Jl. Margonda Raya No. 45, Depok, Jawa Barat</p>
+      <p>📞 0812-3456-7890 &nbsp;|&nbsp; ✉️ halo@bereninaja.id</p>
+    </div>
+    <div class="footer-col">
+      <h4>Layanan</h4>
+      <a href="#fitur">Kenapa Kami</a>
+      <a href="#harga">Daftar Harga</a>
+      <a href="#testimoni">Testimoni</a>
+    </div>
+    <div class="footer-col">
+      <h4>Bantuan</h4>
+      <a href="#faq">FAQ</a>
+      <a href="#kontak">Booking Servis</a>
+      <a href="https://wa.me/6281234567890" target="_blank" rel="noopener">Chat WhatsApp</a>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 Benerin Aja.Id. Seluruh hak cipta dilindungi.</div>
+</footer>
+
+<script>
+  // Mobile nav toggle
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-item').forEach(item => {
+    const question = item.querySelector('.faq-question');
+    question.addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if(!isOpen) item.classList.add('open');
+    });
+  });
+</script>
+
+</body>
+</html>
